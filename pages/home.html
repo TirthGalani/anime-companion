@@ -1,0 +1,169 @@
+<!-- ============================================
+     HOME PAGE
+     pages/home.html  (section injected into index)
+     ============================================ -->
+
+<section id="home-page" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">✦ AI-POWERED ANIME CHAT ✦</div>
+    <h1 class="hero-title">Your Anime<br><span class="hero-highlight">Companion</span> Awaits</h1>
+    <p class="hero-sub">Choose a character, type or speak — and step into their world. Powered by Claude AI.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary hero-cta" onclick="navigateTo('select-page')">Meet the Characters →</button>
+      <button class="btn hero-secondary" onclick="navigateTo('about-page')">Learn More</button>
+    </div>
+  </div>
+
+  <!-- FEATURE CARDS -->
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <h3>Text Chat</h3>
+      <p>Type messages and get in-character replies from your chosen anime companion.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎤</div>
+      <h3>Voice Input</h3>
+      <p>Speak directly — your voice is transcribed and sent to the character like magic.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔊</div>
+      <h3>Voice Replies</h3>
+      <p>Characters speak back using text-to-speech with personality-matched pitch and tone.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌸</div>
+      <h3>4 Characters</h3>
+      <p>Choose from Sakura, Ryuu, Yuki, or Rei — each with a unique personality and story.</p>
+    </div>
+  </div>
+
+  <!-- CHARACTER PREVIEW ROW -->
+  <div class="preview-section">
+    <h2 class="section-title">Characters</h2>
+    <div class="preview-row" id="home-char-preview"></div>
+  </div>
+
+</section>
+
+<style>
+/* ── HERO ── */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 60px 24px 40px;
+  gap: 16px;
+}
+.hero-badge {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--accent1);
+  border: 0.5px solid rgba(192,132,252,0.3);
+  padding: 5px 16px;
+  border-radius: 20px;
+  background: rgba(192,132,252,0.05);
+}
+.hero-title {
+  font-size: 42px;
+  line-height: 1.15;
+  letter-spacing: 2px;
+}
+.hero-highlight { color: var(--accent1); }
+.hero-sub {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 360px;
+  line-height: 1.7;
+}
+.hero-actions { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; justify-content: center; }
+.hero-cta { padding: 12px 28px; font-size: 15px; }
+.hero-secondary { font-size: 14px; padding: 12px 24px; }
+
+/* ── FEATURES ── */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  padding: 0 24px 40px;
+}
+.feature-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.feature-card:hover { border-color: rgba(192,132,252,0.4); transform: translateY(-2px); }
+.feature-icon { font-size: 24px; }
+.feature-card h3 { font-family: var(--font-title); font-size: 13px; letter-spacing: 1px; }
+.feature-card p { font-size: 12px; line-height: 1.6; }
+
+/* ── PREVIEW ROW ── */
+.preview-section { padding: 0 24px 48px; }
+.section-title {
+  font-family: var(--font-title);
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.preview-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.preview-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+  flex-shrink: 0;
+}
+.preview-card:hover { transform: translateY(-3px); }
+.preview-emoji { font-size: 30px; }
+.preview-name {
+  font-family: var(--font-title);
+  font-size: 12px;
+  text-align: center;
+}
+.preview-role { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-align: center; }
+</style>
+
+<script>
+// Build home preview cards
+document.addEventListener('DOMContentLoaded', () => {
+  const container = document.getElementById('home-char-preview');
+  if (!container) return;
+  Session.getAllCharacters().forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'preview-card';
+    card.style.borderColor = c.color + '30';
+    card.innerHTML = `
+      <div class="preview-emoji">${c.emoji}</div>
+      <div class="preview-name" style="color:${c.color}">${c.name}</div>
+      <div class="preview-role">${c.role}</div>`;
+    card.onclick = () => {
+      Session.setCharacter(c.id);
+      navigateTo('chat-page');
+      initChatPage();
+    };
+    container.appendChild(card);
+  });
+});
+</script>

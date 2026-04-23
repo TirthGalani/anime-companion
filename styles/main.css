@@ -1,0 +1,187 @@
+/* ============================================
+   ANIME AI COMPANION — MAIN STYLES
+   styles/main.css
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Sans+JP:wght@300;400;500&display=swap');
+
+/* ── CSS VARIABLES ── */
+:root {
+  --bg:        #0a0a12;
+  --surface:   #12121e;
+  --card:      #1a1a2e;
+  --border:    rgba(255,255,255,0.08);
+  --border-md: rgba(255,255,255,0.15);
+  --text:      #e8e8f0;
+  --muted:     #6e6e8a;
+  --accent1:   #c084fc;
+  --accent2:   #38bdf8;
+  --accent3:   #fb7185;
+  --success:   #4ade80;
+
+  --font-title: 'Cinzel', serif;
+  --font-body:  'Noto Sans JP', sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ── STARFIELD BACKGROUND ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(192,132,252,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 10%, rgba(56,189,248,0.4) 0%, transparent 100%),
+    radial-gradient(2px 2px at 60% 80%, rgba(251,113,133,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 70%, rgba(192,132,252,0.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 50%, rgba(56,189,248,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 35%, rgba(251,113,133,0.15) 0%, transparent 100%),
+    radial-gradient(1px 1px at 20% 55%, rgba(192,132,252,0.2) 0%, transparent 100%),
+    radial-gradient(2px 2px at 70% 25%, rgba(56,189,248,0.15) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── LAYOUT ── */
+#app {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 860px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── SCREENS / PAGES ── */
+.page {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  animation: fadeInUp 0.4s ease;
+}
+.page.active { display: flex; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── TYPOGRAPHY ── */
+h1, h2, h3 { font-family: var(--font-title); font-weight: 700; }
+h1 { font-size: 26px; letter-spacing: 3px; color: var(--accent1); }
+h2 { font-size: 18px; letter-spacing: 2px; }
+h3 { font-size: 15px; }
+p  { font-size: 14px; line-height: 1.7; color: rgba(232,232,240,0.75); }
+
+/* ── BUTTONS ── */
+.btn {
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-md);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s, opacity 0.2s;
+}
+.btn:hover { border-color: var(--accent1); transform: translateY(-1px); }
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 500;
+}
+.btn-primary:hover { opacity: 0.9; border-color: transparent; }
+
+.btn-ghost {
+  background: none;
+  border-color: var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  padding: 6px 14px;
+}
+.btn-ghost:hover { color: var(--text); border-color: var(--accent1); }
+
+.btn-icon {
+  width: 42px; height: 42px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+  flex-shrink: 0;
+  font-size: 18px;
+}
+.btn-icon:hover { border-color: var(--accent1); transform: scale(1.05); }
+
+/* ── CARDS ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 16px;
+}
+.card:hover { border-color: var(--border-md); }
+
+/* ── INPUTS ── */
+input[type="text"], textarea {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+input[type="text"]:focus,
+textarea:focus { border-color: var(--accent1); }
+input[type="text"]::placeholder,
+textarea::placeholder { color: var(--muted); }
+
+/* ── TAGS / BADGES ── */
+.tag {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 0.5px solid;
+  display: inline-block;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ── ANIMATIONS ── */
+@keyframes spin        { to { transform: rotate(360deg); } }
+@keyframes pulse       { 0%,100%{box-shadow:0 0 0 0 rgba(251,113,133,0.4)} 50%{box-shadow:0 0 0 8px rgba(251,113,133,0)} }
+@keyframes msgIn       { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes typingBounce{ 0%,60%,100%{transform:translateY(0);opacity:0.4} 30%{transform:translateY(-6px);opacity:1} }
+@keyframes ringPulse   { 0%{transform:scale(0.9);opacity:0.8} 100%{transform:scale(1.4);opacity:0} }

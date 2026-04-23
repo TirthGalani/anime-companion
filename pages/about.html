@@ -1,0 +1,104 @@
+<!-- ============================================
+     ABOUT PAGE
+     pages/about.html
+     ============================================ -->
+
+<section id="about-page" class="page">
+
+  <div class="about-hero">
+    <h1>About AnimeAI</h1>
+    <p>A voice-enabled AI companion app powered by Claude — where anime characters come to life.</p>
+  </div>
+
+  <div class="about-content">
+
+    <div class="about-block">
+      <div class="about-icon">🤖</div>
+      <div>
+        <h3>How It Works</h3>
+        <p>AnimeAI uses Anthropic's Claude AI model to power each character's responses. Every character has a carefully crafted system prompt that defines their personality, speech style, and world. Your conversations are sent to Claude and the responses are spoken back using your browser's text-to-speech engine.</p>
+      </div>
+    </div>
+
+    <div class="about-block">
+      <div class="about-icon">🎤</div>
+      <div>
+        <h3>Voice Features</h3>
+        <p>Click the microphone button to speak your message — the Web Speech API transcribes your voice in real time. Characters respond with matching voice pitch: Sakura and Rei have higher, softer voices while Ryuu has a deeper tone. Voice works best in Google Chrome.</p>
+      </div>
+    </div>
+
+    <div class="about-block">
+      <div class="about-icon">🌸</div>
+      <div>
+        <h3>The Characters</h3>
+        <p>Four unique companions await: Sakura Hana (cheerful flower mage), Ryuu Kage (stoic shadow swordsman), Yuki Sora (energetic sky pilot), and Rei Tsuki (wise moon oracle). Each stays fully in character throughout your conversation.</p>
+      </div>
+    </div>
+
+    <div class="about-block">
+      <div class="about-icon">🔒</div>
+      <div>
+        <h3>Privacy</h3>
+        <p>Chat history is stored only in your browser session memory and is cleared when you switch characters or close the tab. No data is stored on any server beyond the current API call.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="about-cta">
+    <button class="btn btn-primary" onclick="navigateTo('select-page')" style="padding:12px 28px;font-size:15px;">
+      Start Chatting →
+    </button>
+  </div>
+
+</section>
+
+<style>
+/* ── ABOUT HERO ── */
+.about-hero {
+  text-align: center;
+  padding: 48px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.about-hero h1 { font-size: 26px; }
+.about-hero p { color: var(--muted); max-width: 380px; font-size: 14px; }
+
+/* ── ABOUT CONTENT ── */
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 24px 32px;
+}
+.about-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  transition: border-color 0.2s;
+}
+.about-block:hover { border-color: rgba(192,132,252,0.3); }
+.about-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+.about-block h3 {
+  font-family: var(--font-title);
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  color: var(--accent1);
+}
+.about-block p { font-size: 13px; line-height: 1.75; }
+
+/* ── CTA ── */
+.about-cta {
+  display: flex;
+  justify-content: center;
+  padding: 0 24px 48px;
+}
+</style>

@@ -1,0 +1,105 @@
+<!-- ============================================
+     FOOTER COMPONENT
+     components/footer.html
+     ============================================ -->
+
+<footer id="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">⛩ ANIME<span>AI</span></span>
+      <p>Your AI-powered anime companion. Chat, speak, explore.</p>
+    </div>
+    <div class="footer-links">
+      <span class="footer-label">Pages</span>
+      <button class="footer-link" onclick="navigateTo('home-page')">Home</button>
+      <button class="footer-link" onclick="navigateTo('select-page')">Characters</button>
+      <button class="footer-link" onclick="navigateTo('about-page')">About</button>
+    </div>
+    <div class="footer-links">
+      <span class="footer-label">Characters</span>
+      <button class="footer-link" onclick="selectCharById('sakura')">🌸 Sakura</button>
+      <button class="footer-link" onclick="selectCharById('ryuu')">⚔️ Ryuu</button>
+      <button class="footer-link" onclick="selectCharById('yuki')">✈️ Yuki</button>
+      <button class="footer-link" onclick="selectCharById('rei')">🌙 Rei</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 AnimeAI · Powered by Claude AI</span>
+    <span class="footer-divider">·</span>
+    <span>Built with ♡</span>
+  </div>
+</footer>
+
+<style>
+#site-footer {
+  border-top: 1px solid var(--border);
+  background: rgba(10,10,18,0.85);
+  backdrop-filter: blur(8px);
+  padding: 32px 24px 16px;
+  margin-top: auto;
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 32px;
+  max-width: 860px;
+  margin: 0 auto 24px;
+}
+.footer-logo {
+  font-family: var(--font-title);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text);
+  display: block;
+  margin-bottom: 8px;
+}
+.footer-logo span { color: var(--accent1); }
+.footer-brand p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 200px;
+}
+.footer-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.footer-link {
+  background: none;
+  border: none;
+  color: rgba(232,232,240,0.6);
+  font-family: var(--font-body);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  padding: 2px 0;
+  transition: color 0.2s;
+}
+.footer-link:hover { color: var(--accent1); }
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.footer-divider { opacity: 0.4; }
+
+/* Hide footer on chat page */
+body.chat-active #site-footer { display: none; }
+</style>
